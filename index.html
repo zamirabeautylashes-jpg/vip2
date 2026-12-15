@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ZAMIRA® VIP · Tarjeta Digital 2027</title>
+
+  <!-- Configuración PWA / App Instalable con ícono Z -->
+  <meta name="theme-color" content="#16060C" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ZAMIRA® VIP" />
+  <link id="pwaIconLink" rel="icon" type="image/png" href="" />
+  <link id="appleTouchIconLink" rel="apple-touch-icon" href="" />
+  <link id="manifestLink" rel="manifest" href="" />
+
+  <!-- Tipografías editoriales Zamira® -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          screens: {
+            desk: '900px',
+          },
+          colors: {
+            burgundyDeep: '#16060C',
+            burgundy: '#240B14',
+            burgundyLight: '#38101E',
+            slotDark: '#1C0810',
+            gold: '#D4AF37',
+            goldLight: '#F3E5AB',
+            goldSoft: '#E5C97B',
+            goldDark: '#AA8620',
+            ivory: '#F7F3EE',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', '"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            gold: '0 10px 30px -10px rgba(212, 175, 55, 0.35)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #16060C;
+      color: #F7F3EE;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+      padding-bottom: 88px;
+      background-image:
+        radial-gradient(circle at 18% 6%, rgba(212, 175, 55, 0.13), transparent 42%),
+        radial-gradient(circle at 85% 92%, rgba(56, 16, 30, 0.65), transparent 50%);
+    }
+
+    @media (min-width: 900px) {
+      body {
+        padding-bottom: 40px;
+      }
+    }
+
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 55%, #AA8620 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .gold-cta-btn {
+      background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 52%, #B58E24 100%);
+      color: #16060C;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+    }
+
+    .gold-cta-btn:hover {
+      filter: brightness(1.05);
+      box-shadow: 0 10px 25px -8px rgba(212, 175, 55, 0.5);
+    }
+
+    .gold-cta-btn:active {
+      transform: scale(0.98);
+    }
+
+    .vip-shell {
+      background: linear-gradient(165deg, #240B14 0%, #1B080F 55%, #14050A 100%);
+      border: 1px solid rgba(212, 175, 55, 0.32);
+      box-shadow: 0 22px 55px -16px rgba(0, 0, 0, 0.88);
+    }
+
+    .visit-slot {
+      background: rgba(20, 6, 11, 0.78);
+      border: 1px solid rgba(212, 175, 55, 0.16);
+      transition: all 0.22s ease;
+    }
+
+    .visit-slot.milestone-slot {
+      border: 1px solid rgba(212, 175, 55, 0.52);
+      background: linear-gradient(180deg, rgba(36, 11, 20, 0.92) 0%, rgba(22, 6, 12, 0.92) 100%);
+    }
+
+    .visit-slot.stamped {
+      background: linear-gradient(165deg, rgba(212, 175, 55, 0.16) 0%, rgba(36, 11, 20, 0.95) 100%);
+      border-color: rgba(243, 229, 171, 0.78);
+      box-shadow: 0 6px 20px -8px rgba(212, 175, 55, 0.35);
+    }
+
+    .star-circle {
+      width: 38px;
+      height: 38px;
+      border-radius: 9999px;
+      border: 1.5px dashed rgba(212, 175, 55, 0.34);
+      background: rgba(212, 175, 55, 0.04);
+      color: rgba(212, 175, 55, 0.38);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.25s ease;
+    }
+
+    .visit-slot.milestone-slot .star-circle {
+      border-color: rgba(212, 175, 55, 0.65);
+      color: rgba(243, 229, 171, 0.75);
+    }
+
+    .visit-slot.stamped .star-circle {
+      border: 1.5px solid #F3E5AB;
+      background: radial-gradient(circle at 30% 30%, #F3E5AB 0%, #D4AF37 65%, #9E7B1C 100%);
+      color: #16060C;
+      box-shadow: 0 0 16px rgba(212, 175, 55, 0.55);
+      transform: scale(1.04);
+    }
+
+    @keyframes slideFadeIn {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .toast-anim {
+      animation: slideFadeIn 0.22s ease forwards;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold selection:text-burgundyDeep">
+
+  <div id="toastContainer" class="fixed top-4 left-4 right-4 sm:left-auto sm:right-5 sm:w-96 z-50 pointer-events-none space-y-2"></div>
+
+  <!-- Modal de instalación PWA -->
+  <div id="installModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="vip-shell rounded-3xl max-w-sm w-full p-6 space-y-4 text-center relative">
+      <div class="w-14 h-14 rounded-2xl border border-gold/70 bg-burgundy flex items-center justify-center mx-auto shadow-gold">
+        <span class="font-serif text-3xl font-bold text-goldLight">Z</span>
+      </div>
+      <div class="space-y-1">
+        <h3 class="font-serif text-xl font-bold text-ivory">Instalar App ZAMIRA® VIP</h3>
+        <p class="text-xs text-ivory/70">Guardá tu tarjeta en la pantalla de inicio de tu celular con el ícono oficial <strong>Z</strong>.</p>
+      </div>
+      <div class="rounded-2xl bg-slotDark/90 border border-gold/25 p-4 text-left space-y-2.5 text-xs text-ivory/85">
+        <p><strong class="text-goldLight">En iPhone (Safari):</strong> Tocá el ícono de <em>Compartir</em> (cuadrado con flecha hacia arriba) y elegí <strong>"Agregar a inicio"</strong>.</p>
+        <p><strong class="text-goldLight">En Android (Chrome):</strong> Tocá los <em>tres puntitos</em> arriba a la derecha y elegí <strong>"Instalar aplicación"</strong> o <strong>"Agregar a pantalla principal"</strong>.</p>
+      </div>
+      <button id="closeInstallModalBtn" type="button" class="gold-cta-btn w-full py-2.5 rounded-xl text-xs font-bold">
+        Entendido
+      </button>
+    </div>
+  </div>
+
+  <!-- HEADER SUPERIOR ZAMIRA® -->
+  <header class="sticky top-0 z-30 border-b border-gold/20 bg-burgundyDeep/95 backdrop-blur-md">
+    <div class="mx-auto max-w-xl desk:max-w-7xl px-4 desk:px-8 py-3 desk:py-3.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 desk:w-11 desk:h-11 rounded-xl border border-gold/65 bg-burgundy flex items-center justify-center shrink-0 shadow-gold">
+          <svg class="w-5 h-5 desk:w-6 desk:h-6 text-goldLight" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <path d="M8 7.5H24L9.2 24.5H24.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="24" cy="7.5" r="1.5" fill="#F3E5AB"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="font-serif text-base desk:text-lg font-bold tracking-wider text-ivory truncate">ZAMIRA<sup class="text-[9px] text-gold">®</sup></span>
+            <span class="px-2 py-0.5 rounded-full text-[9px] desk:text-[10px] font-semibold tracking-wider uppercase border border-gold/40 bg-burgundy text-goldLight shrink-0">VIP 2027</span>
+          </div>
+          <p class="text-[9px] desk:text-[10px] uppercase tracking-[0.16em] text-ivory/60 truncate">Marca Registrada · Santo Tomé</p>
+        </div>
+      </div>
+
+      <div class="hidden desk:flex items-center gap-2 bg-slotDark/90 border border-gold/25 p-1 rounded-2xl">
+        <button id="deskTabBtnCard" type="button" class="px-4 py-1.5 rounded-xl text-xs font-bold bg-burgundy border border-gold/40 text-goldLight transition flex items-center gap-1.5">
+          <span>★</span>
+          <span>Mi Tarjeta VIP</span>
+        </button>
+        <button id="deskTabBtnStudio" type="button" class="px-4 py-1.5 rounded-xl text-xs font-semibold text-ivory/70 hover:text-goldLight transition flex items-center gap-1.5">
+          <span>✦</span>
+          <span>Estudio</span>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-2 desk:gap-2.5 shrink-0">
+        <button id="installAppBtn" type="button" class="px-2.5 desk:px-3.5 py-1.5 desk:py-2 rounded-xl text-xs font-semibold border border-gold/35 bg-burgundy text-goldLight hover:border-gold transition flex items-center gap-1.5">
+          <span class="text-gold">📲</span>
+          <span>App</span>
+        </button>
+        <a href="https://agora.red/zamira" target="_blank" rel="noopener noreferrer" class="gold-cta-btn px-3.5 desk:px-4 py-1.5 desk:py-2 rounded-xl text-xs font-bold shadow-gold">
+          Turnos Ágora
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="mx-auto max-w-xl desk:max-w-7xl px-4 desk:px-8 pt-5 desk:pt-7 space-y-5">
+
+    <!-- VISTA 1: MI TARJETA VIP -->
+    <section id="viewCard" class="grid grid-cols-1 desk:grid-cols-12 gap-5 desk:gap-6 items-start">
+
+      <div class="desk:col-span-8 vip-shell rounded-3xl p-5 sm:p-6 desk:p-7 space-y-5">
+        <div class="flex items-start justify-between gap-3 border-b border-gold/15 pb-4">
+          <div class="space-y-1 min-w-0">
+            <span class="inline-block text-[10px] uppercase tracking-[0.2em] text-goldLight/80">Membresía de Constancia · Formato VIP</span>
+            <h1 id="clientDisplayName" class="font-serif text-2xl sm:text-3xl desk:text-3xl font-bold text-ivory truncate">Bienvenida a Zamira® VIP</h1>
+            <p class="text-xs text-ivory/65">2 visitas al mes de cualquier servicio · Visitas acumulables</p>
+          </div>
+          <div id="clientCodeBadge" class="hidden shrink-0 px-3 py-1.5 rounded-xl bg-slotDark border border-gold/40 text-xs font-bold text-goldLight tracking-wider">
+            ZMR-01
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex items-baseline justify-between gap-2 text-xs">
+            <span class="text-ivory/80">Recorrido anual 2027: <strong id="progressSummaryText" class="text-ivory">Lista para iniciar (0/24)</strong></span>
+            <span id="progressPercentText" class="text-xs font-bold text-goldLight">0%</span>
+          </div>
+          <p id="nextMilestoneBanner" class="text-xs font-semibold text-goldSoft">
+            ★ En 4 visitas desbloqueás: Spa Sin Cargo
+          </p>
+          <div class="w-full h-2.5 rounded-full bg-slotDark border border-gold/20 overflow-hidden">
+            <div id="progressBarFill" class="h-full rounded-full bg-gradient-to-r from-goldDark via-gold to-goldLight transition-all duration-500" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 pt-0.5">
+          <p class="text-xs text-ivory/75">Tus 24 visitas acumulables del año (2 por mes):</p>
+          <p class="text-[11px] font-medium text-goldLight/90">★ Premios exclusivos cada 2 meses de constancia</p>
+        </div>
+
+        <div id="visitsGrid24" class="grid grid-cols-2 desk:grid-cols-6 gap-2.5 desk:gap-3"></div>
+
+        <div class="rounded-2xl bg-slotDark/90 border border-gold/35 p-4 flex items-center justify-between gap-3">
+          <div class="space-y-0.5">
+            <h2 class="font-serif text-base desk:text-lg font-bold text-goldLight">Año Completo Radiante</h2>
+            <p class="text-xs text-ivory/75">¡1 Service de mantenimiento 100% bonificado al completar tus 24 visitas!</p>
+          </div>
+          <span class="shrink-0 px-3 py-1 rounded-full text-[11px] font-bold bg-burgundy border border-gold/45 text-goldLight">
+            Service Gratis
+          </span>
+        </div>
+      </div>
+
+      <div class="desk:col-span-4 space-y-5">
+        <div class="vip-shell rounded-3xl p-5 sm:p-6 space-y-4">
+          <div class="space-y-2.5">
+            <a href="https://agora.red/zamira" target="_blank" rel="noopener noreferrer" class="gold-cta-btn w-full py-3.5 rounded-2xl text-sm font-bold flex items-center justify-center gap-2 shadow-gold">
+              <span>📅</span>
+              <span>Agendar en Ágora</span>
+            </a>
+            <div class="grid grid-cols-1 sm:grid-cols-2 desk:grid-cols-1 gap-2.5">
+              <button id="reminder15DaysBtn" type="button" class="w-full py-3 rounded-2xl text-xs font-semibold bg-slotDark border border-gold/30 text-ivory hover:border-gold transition flex items-center justify-center gap-2">
+                <span>🔔</span>
+                <span>Activar Aviso 15 Días</span>
+              </button>
+              <a id="whatsappStudioBtn" href="https://wa.me/5493424092238" target="_blank" rel="noopener noreferrer" class="w-full py-3 rounded-2xl text-xs font-semibold bg-slotDark border border-gold/30 text-ivory hover:border-gold transition flex items-center justify-center gap-2">
+                <span>💬</span>
+                <span>WhatsApp Estudio</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="space-y-2.5 border-t border-gold/15 pt-4">
+            <h3 class="text-[11px] font-bold uppercase tracking-[0.18em] text-ivory/60">Historial de tus visitas selladas</h3>
+            <div id="clientVisitsHistory" class="space-y-1.5 max-h-48 overflow-y-auto pr-1">
+              <p class="text-xs italic text-ivory/50">Aún no hay visitas selladas en esta tarjeta.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="vip-shell rounded-3xl p-5 sm:p-6 space-y-5">
+          <div class="space-y-3">
+            <span class="block text-[10px] uppercase tracking-[0.2em] text-goldLight/80">Recompensas por Constancia</span>
+            <h2 class="font-serif text-xl desk:text-2xl font-bold text-ivory">¿Qué incluye cada premio?</h2>
+            <div class="grid grid-cols-1 gap-2 text-xs">
+              <div class="rounded-xl bg-slotDark/85 border border-gold/20 px-3.5 py-2.5 flex items-center justify-between gap-2">
+                <span class="font-bold text-goldLight shrink-0">★ Visita 4 · Spa Sin Cargo</span>
+                <span class="text-ivory/75 text-right">Limpieza profunda y nutrición de pestañas.</span>
+              </div>
+              <div class="rounded-xl bg-slotDark/85 border border-gold/20 px-3.5 py-2.5 flex items-center justify-between gap-2">
+                <span class="font-bold text-goldLight shrink-0">★ Visita 8 · 15% OFF Extra</span>
+                <span class="text-ivory/75 text-right">Descuento adicional en tu cita del mes.</span>
+              </div>
+              <div class="rounded-xl bg-slotDark/85 border border-gold/20 px-3.5 py-2.5 flex items-center justify-between gap-2">
+                <span class="font-bold text-goldLight shrink-0">★ Visita 12 · Kit Aftercare VIP</span>
+                <span class="text-ivory/75 text-right">Lash Shampoo Zamira® + cepillito protector.</span>
+              </div>
+              <div class="rounded-xl bg-slotDark/85 border border-gold/20 px-3.5 py-2.5 flex items-center justify-between gap-2">
+                <span class="font-bold text-goldLight shrink-0">★ Visita 16 · 20% OFF Extra</span>
+                <span class="text-ivory/75 text-right">Beneficio especial por tu constancia.</span>
+              </div>
+              <div class="rounded-xl bg-slotDark/85 border border-gold/20 px-3.5 py-2.5 flex items-center justify-between gap-2">
+                <span class="font-bold text-goldLight shrink-0">★ Visita 20 · Cejas Gratis</span>
+                <span class="text-ivory/75 text-right">Perfilado y diseño de cejas sin cargo.</span>
+              </div>
+              <div class="rounded-xl bg-slotDark/85 border border-gold/35 px-3.5 py-2.5 flex items-center justify-between gap-2">
+                <span class="font-bold text-goldLight shrink-0">★ Visita 24 · Service Gratis</span>
+                <span class="text-ivory/85 text-right">1 Service de mantenimiento 100% bonificado.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="border-t border-gold/15 pt-4 space-y-2">
+            <span class="block text-[10px] uppercase tracking-[0.2em] text-goldLight/80">Beneficio Exclusivo de Mantenimiento</span>
+            <h3 class="font-serif text-lg desk:text-xl font-bold text-ivory">¿Cómo funciona el Precio Service VIP (70%)?</h3>
+            <p class="text-xs leading-relaxed text-ivory/80">
+              En <strong class="text-ivory">Zamira®</strong> premiamos tu constancia: realizando tus <strong class="text-goldLight">2 visitas al mes</strong> (retoque quincenal cada 15 a 18 días de cualquier servicio), cada service tiene el valor del <strong class="text-goldLight">70% del valor del servicio</strong> (un <strong class="text-goldLight">30% de ahorro</strong> frente a una colocación completa).
+            </p>
+            <p class="text-[11px] text-ivory/60">
+              * Las visitas de tu tarjeta son acumulables sin importar el servicio que elijas en cada turno.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISTA 2: ESTUDIO -->
+    <section id="viewStudio" class="hidden space-y-5">
+
+      <div id="studioLockCard" class="vip-shell rounded-3xl p-6 sm:p-8 max-w-sm mx-auto text-center space-y-4">
+        <div class="w-12 h-12 rounded-2xl border border-gold/60 bg-burgundy flex items-center justify-center mx-auto shadow-gold">
+          <span class="font-serif text-2xl font-bold text-goldLight">Z</span>
+        </div>
+        <div class="space-y-1">
+          <h2 class="font-serif text-2xl font-bold text-ivory">Acceso Privado · Estudio</h2>
+          <p class="text-xs text-ivory/65">Ingresá tu clave para gestionar clientas, turnos y tarjetas VIP.</p>
+        </div>
+        <input id="studioPinInput" type="password" inputmode="numeric" maxlength="6" placeholder="••••" class="w-full rounded-2xl bg-slotDark border border-gold/35 px-4 py-3 text-center text-lg font-bold tracking-[0.35em] text-ivory focus:outline-none focus:border-gold" />
+        <p id="studioPinError" class="text-xs text-rose-300 hidden">Clave incorrecta. Intentá nuevamente.</p>
+        <button id="unlockStudioBtn" type="button" class="gold-cta-btn w-full py-3 rounded-2xl text-sm font-bold">
+          Ingresar al Estudio
+        </button>
+      </div>
+
+      <div id="studioAdminPanel" class="hidden grid grid-cols-1 desk:grid-cols-12 gap-5 desk:gap-6 items-start">
+
+        <div class="desk:col-span-5 space-y-5">
+          <div class="vip-shell rounded-3xl p-5 flex items-center justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2">
+                <h2 class="font-serif text-xl font-bold text-ivory">Estudio Zamira®</h2>
+                <span id="totalClientsBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-burgundy border border-gold/40 text-goldLight">0 clientas</span>
+              </div>
+              <p class="text-xs text-ivory/65 mt-0.5">Conectá cada turno con una visita y enviá la tarjeta por WhatsApp.</p>
+            </div>
+            <button id="lockStudioBtn" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slotDark border border-gold/30 text-ivory/80 hover:border-gold shrink-0">
+              Salir
+            </button>
+          </div>
+
+          <form id="registerVisitForm" class="vip-shell rounded-3xl p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="font-serif text-lg font-bold text-goldLight">★ Registrar Turno / Sumar Visita</h3>
+              <span class="text-[11px] text-ivory/60">+1 estrella acumulable</span>
+            </div>
+
+            <div class="space-y-3">
+              <div>
+                <label for="visitClientSelect" class="block text-xs font-semibold text-ivory/80 mb-1">1. Elegí la clienta</label>
+                <select id="visitClientSelect" required class="w-full rounded-xl bg-slotDark border border-gold/35 px-3 py-2.5 text-xs text-ivory focus:outline-none focus:border-gold"></select>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label for="visitServiceSelect" class="block text-xs font-semibold text-ivory/80 mb-1">2. Servicio realizado</label>
+                  <select id="visitServiceSelect" class="w-full rounded-xl bg-slotDark border border-gold/35 px-3 py-2.5 text-xs text-ivory focus:outline-none focus:border-gold">
+                    <option value="Service / Retoque 70%">Service / Retoque (70%)</option>
+                    <option value="Clásicas">Clásicas</option>
+                    <option value="Efecto Rímel">Efecto Rímel</option>
+                    <option value="Volumen Hawaiano 2D">Volumen Hawaiano 2D</option>
+                    <option value="Volumen 3D">Volumen 3D</option>
+                    <option value="Volumen 4D">Volumen 4D</option>
+                    <option value="Volumen 5D / Mega">Volumen 5D / Mega</option>
+                    <option value="Lifting de Pestañas">Lifting de Pestañas</option>
+                    <option value="Diseño de Cejas">Diseño de Cejas</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="visitDateInput" class="block text-xs font-semibold text-ivory/80 mb-1">3. Fecha del turno</label>
+                  <input id="visitDateInput" type="date" required class="w-full rounded-xl bg-slotDark border border-gold/35 px-3 py-2.5 text-xs text-ivory focus:outline-none focus:border-gold" />
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" class="gold-cta-btn w-full py-3 rounded-2xl text-xs font-bold shadow-gold">
+              ★ Sumar Visita y Sellar Estrella
+            </button>
+          </form>
+
+          <div class="vip-shell rounded-3xl p-5 space-y-4">
+            <h3 class="font-serif text-lg font-bold text-goldLight">Base de Clientas (Ágora)</h3>
+
+            <form id="addClientForm" class="grid grid-cols-1 sm:grid-cols-3 desk:grid-cols-1 gap-2.5">
+              <input id="newClientName" type="text" required placeholder="Nombre y Apellido" class="rounded-xl bg-slotDark border border-gold/30 px-3 py-2.5 text-xs text-ivory placeholder-ivory/40 focus:outline-none focus:border-gold" />
+              <input id="newClientPhone" type="tel" placeholder="WhatsApp (ej. 3424092238)" class="rounded-xl bg-slotDark border border-gold/30 px-3 py-2.5 text-xs text-ivory placeholder-ivory/40 focus:outline-none focus:border-gold" />
+              <button type="submit" class="gold-cta-btn rounded-xl py-2.5 px-4 text-xs font-bold">
+                + Agregar Clienta
+              </button>
+            </form>
+
+            <div class="border-t border-gold/15 pt-3 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-semibold text-ivory/85">Importar CSV de Ágora (con visitas):</span>
+                <label class="px-3 py-1.5 rounded-xl text-[11px] font-bold bg-slotDark border border-gold/35 text-goldLight hover:border-gold cursor-pointer">
+                  Subir CSV de Ágora
+                  <input id="agoraCsvInput" type="file" accept=".csv,.txt,.json" class="hidden" />
+                </label>
+              </div>
+              <p id="agoraImportHint" class="text-[11px] text-ivory/60">
+                Detecta automáticamente nombre, teléfono y visitas acumuladas de tu exportación de Ágora.
+              </p>
+              <textarea id="agoraPasteBox" rows="2" placeholder="O pegá filas/CSV de Ágora acá (ej: Camila Gómez, 3425112233, 5)" class="w-full rounded-xl bg-slotDark border border-gold/25 p-2.5 text-xs text-ivory placeholder-ivory/35 focus:outline-none focus:border-gold"></textarea>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <button id="importPasteBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-burgundy border border-gold/45 text-goldLight hover:border-gold">
+                  Importar Lista Pegada
+                </button>
+                <button id="exportBackupBtn" type="button" class="px-3 py-2 rounded-xl text-[11px] font-semibold bg-slotDark border border-gold/25 text-ivory/75 hover:border-gold">
+                  Respaldo JSON
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="desk:col-span-7 vip-shell rounded-3xl p-5 desk:p-6 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div>
+              <h3 class="font-serif text-lg desk:text-xl font-bold text-ivory">Clientas Registradas</h3>
+              <p class="text-[11px] text-ivory/60">Sumá estrellas al instante o enviá su tarjeta personalizada por WhatsApp.</p>
+            </div>
+            <input id="studioClientSearch" type="text" placeholder="Buscar por nombre o WhatsApp..." class="w-full sm:w-60 rounded-xl bg-slotDark border border-gold/30 px-3 py-2 text-xs text-ivory placeholder-ivory/40 focus:outline-none focus:border-gold" />
+          </div>
+
+          <div id="studioClientsContainer" class="grid grid-cols-1 desk:grid-cols-2 gap-3"></div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- NAVEGACIÓN INFERIOR MÓVIL -->
+  <nav class="desk:hidden fixed bottom-0 left-0 right-0 z-30 border-t border-gold/20 bg-burgundyDeep/95 backdrop-blur-md">
+    <div class="mx-auto max-w-xl grid grid-cols-2 px-3 py-1.5 gap-2">
+      <button id="tabBtnCard" type="button" class="flex flex-col items-center justify-center py-1.5 rounded-2xl bg-burgundy border border-gold/35 text-goldLight transition">
+        <span class="text-sm leading-none">★</span>
+        <span class="text-[11px] font-bold mt-1">Mi Tarjeta</span>
+      </button>
+      <button id="tabBtnStudio" type="button" class="flex flex-col items-center justify-center py-1.5 rounded-2xl text-ivory/65 hover:text-goldLight transition">
+        <span class="text-sm leading-none">✦</span>
+        <span class="text-[11px] font-semibold mt-1">Estudio</span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    (function () {
+      const STUDIO_ACCESS_KEY = '2027';
+      const AGORA_BOOKING_URL = 'https://agora.red/zamira';
+      const STUDIO_WHATSAPP = '5493424092238';
+      const STORAGE_CLIENTS_KEY = 'zamira_vip_2027_clients_db';
+      const STORAGE_ACTIVE_ID_KEY = 'zamira_vip_2027_active_id';
+
+      const YEAR_SLOTS_24 = [
+        { num: 1, month: 'Enero', label: 'Visita 1', reward: null },
+        { num: 2, month: 'Enero', label: 'Visita 2', reward: null },
+        { num: 3, month: 'Febrero', label: 'Visita 1', reward: null },
+        { num: 4, month: 'Febrero', label: 'Visita 2', reward: 'Spa Sin Cargo' },
+        { num: 5, month: 'Marzo', label: 'Visita 1', reward: null },
+        { num: 6, month: 'Marzo', label: 'Visita 2', reward: null },
+        { num: 7, month: 'Abril', label: 'Visita 1', reward: null },
+        { num: 8, month: 'Abril', label: 'Visita 2', reward: '15% OFF Extra' },
+        { num: 9, month: 'Mayo', label: 'Visita 1', reward: null },
+        { num: 10, month: 'Mayo', label: 'Visita 2', reward: null },
+        { num: 11, month: 'Junio', label: 'Visita 1', reward: null },
+        { num: 12, month: 'Junio', label: 'Visita 2', reward: 'Kit Aftercare VIP' },
+        { num: 13, month: 'Julio', label: 'Visita 1', reward: null },
+        { num: 14, month: 'Julio', label: 'Visita 2', reward: null },
+        { num: 15, month: 'Agosto', label: 'Visita 1', reward: null },
+        { num: 16, month: 'Agosto', label: 'Visita 2', reward: '20% OFF Extra' },
+        { num: 17, month: 'Septiembre', label: 'Visita 1', reward: null },
+        { num: 18, month: 'Septiembre', label: 'Visita 2', reward: null },
+        { num: 19, month: 'Octubre', label: 'Visita 1', reward: null },
+        { num: 20, month: 'Octubre', label: 'Visita 2', reward: 'Diseño de Cejas Gratis' },
+        { num: 21, month: 'Noviembre', label: 'Visita 1', reward: null },
+        { num: 22, month: 'Noviembre', label: 'Visita 2', reward: null },
+        { num: 23, month: 'Diciembre', label: 'Visita 1', reward: null },
+        { num: 24, month: 'Diciembre', label: 'Visita 2', reward: 'Service Gratis' }
+      ];
+
+      const MILESTONE_LIST = [
+        { visit: 4, reward: 'Spa Sin Cargo' },
+        { visit: 8, reward: '15% OFF Extra' },
+        { visit: 12, reward: 'Kit Aftercare VIP' },
+        { visit: 16, reward: '20% OFF Extra' },
+        { visit: 20, reward: 'Diseño de Cejas Gratis' },
+        { visit: 24, reward: 'Service Gratis' }
+      ];
+
+      const state = {
+        clients: [],
+        activeClient: null,
+        isStudioUnlocked: false,
+        deferredInstallPrompt: null
+      };
+
+      function showToast(text) {
+        const container = document.getElementById('toastContainer');
+        if (!container) return;
+        const div = document.createElement('div');
+        div.className = 'toast-anim pointer-events-auto rounded-2xl bg-burgundy border border-gold/65 px-4 py-3 text-xs font-semibold text-goldLight shadow-xl';
+        div.textContent = text;
+        container.appendChild(div);
+        setTimeout(() => {
+          div.style.opacity = '0';
+          div.style.transition = 'opacity 0.22s ease';
+          setTimeout(() => div.remove(), 240);
+        }, 2800);
+      }
+
+      function setupPwaIconAndManifest() {
+        try {
+          const canvas = document.createElement('canvas');
+          canvas.width = 512;
+          canvas.height = 512;
+          const ctx = canvas.getContext('2d');
+
+          const r = 110;
+          ctx.fillStyle = '#240B14';
+          ctx.beginPath();
+          ctx.moveTo(r, 0);
+          ctx.lineTo(512 - r, 0);
+          ctx.quadraticCurveTo(512, 0, 512, r);
+          ctx.lineTo(512, 512 - r);
+          ctx.quadraticCurveTo(512, 512, 512 - r, 512);
+          ctx.lineTo(r, 512);
+          ctx.quadraticCurveTo(0, 512, 0, 512 - r);
+          ctx.lineTo(0, r);
+          ctx.quadraticCurveTo(0, 0, r, 0);
+          ctx.closePath();
+          ctx.fill();
+
+          ctx.strokeStyle = '#D4AF37';
+          ctx.lineWidth = 14;
+          ctx.strokeRect(28, 28, 456, 456);
+
+          const grad = ctx.createLinearGradient(120, 100, 390, 410);
+          grad.addColorStop(0, '#F3E5AB');
+          grad.addColorStop(0.5, '#D4AF37');
+          grad.addColorStop(1, '#9E7B1C');
+          ctx.fillStyle = grad;
+          ctx.font = 'bold 295px Georgia, serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('Z', 256, 272);
+
+          const pngUrl = canvas.toDataURL('image/png');
+          const iconEl = document.getElementById('pwaIconLink');
+          const appleEl = document.getElementById('appleTouchIconLink');
+          if (iconEl) iconEl.href = pngUrl;
+          if (appleEl) appleEl.href = pngUrl;
+
+          const manifest = {
+            name: 'ZAMIRA® VIP',
+            short_name: 'Z',
+            description: 'Tarjeta Digital VIP · Zamira® Santo Tomé',
+            start_url: window.location.pathname || './',
+            display: 'standalone',
+            background_color: '#16060C',
+            theme_color: '#16060C',
+            icons: [
+              { src: pngUrl, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+              { src: pngUrl, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+            ]
+          };
+
+          const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+          const manifestUrl = URL.createObjectURL(blob);
+          const manifestEl = document.getElementById('manifestLink');
+          if (manifestEl) manifestEl.href = manifestUrl;
+        } catch (e) {
+          console.warn('No se pudo configurar el manifiesto PWA:', e);
+        }
+      }
+
+      function readClientFromUrlParams() {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const sharedName = params.get('n');
+          const sharedCode = params.get('c');
+          const sharedCount = parseInt(params.get('v') || '0', 10);
+          const sharedHistoryRaw = params.get('h');
+
+          if (!sharedName && !sharedCode && !(sharedCount > 0)) return null;
+
+          let visits = [];
+          if (sharedHistoryRaw) {
+            visits = sharedHistoryRaw.split('|').filter(Boolean).map(entry => {
+              const [date, service] = entry.split('~');
+              return { date: date || 'Ágora', service: service || 'Visita acumulada' };
+            });
+          } else if (sharedCount > 0) {
+            for (let i = 0; i < Math.min(24, sharedCount); i++) {
+              visits.push({ date: 'Ágora', service: 'Visita acumulada' });
+            }
+          }
+
+          return {
+            id: sharedCode || 'shared-client',
+            code: sharedCode || 'ZMR-VIP',
+            name: sharedName || 'Clienta VIP',
+            phone: '',
+            visits
+          };
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function loadDatabase() {
+        try {
+          const raw = localStorage.getItem(STORAGE_CLIENTS_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) state.clients = parsed;
+          }
+        } catch (e) {
+          console.warn(e);
+        }
+
+        if (state.clients.length === 0) {
+          state.clients = [
+            {
+              id: 'zmr-101',
+              code: 'ZMR-101',
+              name: 'Valentina Pereyra',
+              phone: '3424551101',
+              visits: []
+            }
+          ];
+          saveDatabase();
+        }
+
+        const urlClient = readClientFromUrlParams();
+        if (urlClient) {
+          state.activeClient = urlClient;
+          return;
+        }
+
+        const savedId = localStorage.getItem(STORAGE_ACTIVE_ID_KEY);
+        state.activeClient = state.clients.find(c => c.id === savedId) || state.clients[0];
+      }
+
+      function saveDatabase() {
+        try {
+          localStorage.setItem(STORAGE_CLIENTS_KEY, JSON.stringify(state.clients));
+          if (state.activeClient?.id) {
+            localStorage.setItem(STORAGE_ACTIVE_ID_KEY, state.activeClient.id);
+          }
+        } catch (e) {
+          console.warn(e);
+        }
+      }
+
+      function buildClientShareUrl(client) {
+        const baseUrl = window.location.href.split('?')[0].split('#')[0];
+        const visits = Array.isArray(client.visits) ? client.visits : [];
+        const historyCompact = visits
+          .slice(-24)
+          .map(v => `${v.date || ''}~${(v.service || 'Visita').replace(/[|~]/g, '')}`)
+          .join('|');
+
+        const params = new URLSearchParams();
+        params.set('c', client.code || 'ZMR');
+        params.set('n', client.name || 'Clienta VIP');
+        params.set('v', String(visits.length));
+        if (historyCompact) params.set('h', historyCompact);
+        return `${baseUrl}?${params.toString()}`;
+      }
+
+      function renderClientCardView() {
+        const client = state.activeClient || {
+          name: 'Bienvenida a Zamira® VIP',
+          code: '',
+          visits: []
+        };
+        const visits = Array.isArray(client.visits) ? client.visits : [];
+        const count = Math.min(24, visits.length);
+        const pct = Math.round((count / 24) * 100);
+
+        document.getElementById('clientDisplayName').textContent = client.name;
+        const codeBadge = document.getElementById('clientCodeBadge');
+        if (client.code) {
+          codeBadge.textContent = client.code;
+          codeBadge.classList.remove('hidden');
+        } else {
+          codeBadge.classList.add('hidden');
+        }
+
+        document.getElementById('progressSummaryText').textContent = count === 0
+          ? 'Lista para iniciar (0/24)'
+          : `${count} / 24 visitas selladas`;
+        document.getElementById('progressPercentText').textContent = `${pct}%`;
+        document.getElementById('progressBarFill').style.width = `${pct}%`;
+
+        const nextMilestone = MILESTONE_LIST.find(m => m.visit > count);
+        const banner = document.getElementById('nextMilestoneBanner');
+        if (nextMilestone) {
+          const diff = nextMilestone.visit - count;
+          banner.textContent = `★ En ${diff} ${diff === 1 ? 'visita' : 'visitas'} desbloqueás: ${nextMilestone.reward}`;
+        } else {
+          banner.textContent = '★ ¡Completaste las 24 visitas del año! Tenés tu Service Gratis';
+        }
+
+        const grid = document.getElementById('visitsGrid24');
+        grid.innerHTML = YEAR_SLOTS_24.map((slot, idx) => {
+          const isStamped = idx < count;
+          const isMilestone = Boolean(slot.reward);
+          const classes = [
+            'visit-slot',
+            'rounded-2xl',
+            'p-3',
+            'flex',
+            'flex-col',
+            'items-center',
+            'justify-between',
+            'min-h-[104px]',
+            isMilestone ? 'milestone-slot' : '',
+            isStamped ? 'stamped' : ''
+          ].filter(Boolean).join(' ');
+
+          return `
+            <div class="${classes}">
+              <div class="w-full flex items-center justify-between text-[11px]">
+                <span class="font-bold ${isStamped ? 'text-ivory' : 'text-ivory/85'}">${slot.month}</span>
+                <span class="text-[10px] ${isStamped ? 'text-goldLight' : 'text-ivory/45'}">${slot.label}</span>
+              </div>
+
+              <div class="star-circle my-1.5" aria-label="${slot.month} ${slot.label}">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2.5l2.85 5.78 6.38.93-4.62 4.5 1.09 6.36L12 17.07l-5.7 3 1.09-6.36-4.62-4.5 6.38-.93L12 2.5z"/>
+                </svg>
+              </div>
+
+              <div class="min-h-[14px] flex items-center justify-center text-center">
+                ${slot.reward
+                  ? `<span class="text-[10px] font-bold tracking-wide ${isStamped ? 'text-goldLight' : 'text-goldSoft'}">${slot.reward}</span>`
+                  : `<span class="text-[10px] text-transparent select-none">·</span>`}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        const historyEl = document.getElementById('clientVisitsHistory');
+        if (visits.length === 0) {
+          historyEl.innerHTML = `<p class="text-xs italic text-ivory/50">Aún no hay visitas selladas en esta tarjeta.</p>`;
+        } else {
+          historyEl.innerHTML = visits.slice().reverse().map((v, i) => {
+            const visitNum = visits.length - i;
+            return `
+              <div class="rounded-xl bg-slotDark/85 border border-gold/20 px-3 py-2 flex items-center justify-between text-xs">
+                <span class="text-ivory/90"><strong class="text-goldLight">★ Visita ${visitNum}</strong> · ${v.service || 'Visita acumulada'}</span>
+                <span class="text-[11px] text-ivory/55">${v.date || ''}</span>
+              </div>
+            `;
+          }).join('');
+        }
+
+        const msg = `Hola Zamira! Soy ${client.name}${client.code ? ` (${client.code})` : ''}. Tengo ${count}/24 visitas en mi Tarjeta VIP y quiero coordinar mi próximo turno.`;
+        document.getElementById('whatsappStudioBtn').href = `https://wa.me/${STUDIO_WHATSAPP}?text=${encodeURIComponent(msg)}`;
+      }
+
+      function renderStudioPanel() {
+        document.getElementById('totalClientsBadge').textContent = `${state.clients.length} ${state.clients.length === 1 ? 'clienta' : 'clientas'}`;
+
+        const selectEl = document.getElementById('visitClientSelect');
+        selectEl.innerHTML = state.clients.map(c => {
+          const vLen = Array.isArray(c.visits) ? c.visits.length : 0;
+          return `<option value="${c.id}" ${state.activeClient?.id === c.id ? 'selected' : ''}>${c.name} (${c.code}) · ${vLen}/24</option>`;
+        }).join('');
+
+        const query = (document.getElementById('studioClientSearch')?.value || '').trim().toLowerCase();
+        const filtered = state.clients.filter(c =>
+          (c.name || '').toLowerCase().includes(query) ||
+          (c.phone || '').toLowerCase().includes(query) ||
+          (c.code || '').toLowerCase().includes(query)
+        );
+
+        const container = document.getElementById('studioClientsContainer');
+        if (filtered.length === 0) {
+          container.innerHTML = `<p class="text-xs text-ivory/60 text-center py-4 col-span-2">No se encontraron clientas con ese criterio.</p>`;
+          return;
+        }
+
+        container.innerHTML = filtered.map(c => {
+          const visits = Array.isArray(c.visits) ? c.visits : [];
+          const count = visits.length;
+          const lastVisit = visits[visits.length - 1];
+          const shareUrl = buildClientShareUrl(c);
+          const phoneDigits = (c.phone || '').replace(/\D/g, '');
+          const waText = `¡Hola ${c.name}! ✨ Te comparto tu Tarjeta VIP Zamira® actualizada (${count}/24 visitas acumuladas).\n\nMirá tus estrellas y premios acá:\n${shareUrl}`;
+          const waLink = phoneDigits
+            ? `https://wa.me/${phoneDigits.startsWith('54') ? phoneDigits : '549' + phoneDigits}?text=${encodeURIComponent(waText)}`
+            : `https://wa.me/?text=${encodeURIComponent(waText)}`;
+
+          return `
+            <div class="rounded-2xl bg-slotDark/90 border border-gold/25 p-3.5 space-y-2.5">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="text-[10px] font-bold text-gold">${c.code}</span>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-burgundy border border-gold/35 text-goldLight">★ ${count}/24</span>
+                  </div>
+                  <h4 class="font-serif text-base font-bold text-ivory mt-0.5">${c.name}</h4>
+                  <p class="text-[11px] text-ivory/55">${c.phone ? `WhatsApp: ${c.phone}` : 'Sin teléfono cargado'}${lastVisit ? ` · ${lastVisit.date}` : ''}</p>
+                </div>
+
+                <button data-action="preview" data-id="${c.id}" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-burgundy border border-gold/30 text-goldLight hover:border-gold">
+                  Ver Tarjeta
+                </button>
+              </div>
+
+              <div class="flex flex-wrap gap-2 pt-1">
+                <button data-action="quickAddVisit" data-id="${c.id}" type="button" class="gold-cta-btn px-3 py-1.5 rounded-xl text-xs font-bold">
+                  ★ +1 Visita
+                </button>
+                <a href="${waLink}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-burgundy border border-gold/45 text-goldLight hover:border-gold flex items-center gap-1">
+                  <span>📲</span>
+                  <span>Enviar por WhatsApp</span>
+                </a>
+                <button data-action="undoVisit" data-id="${c.id}" type="button" class="px-2.5 py-1.5 rounded-xl text-[11px] font-semibold bg-burgundyDeep border border-ivory/15 text-ivory/70 hover:border-gold">
+                  Deshacer
+                </button>
+                <button data-action="deleteClient" data-id="${c.id}" type="button" class="px-2.5 py-1.5 rounded-xl text-[11px] font-semibold bg-burgundyDeep border border-rose-500/30 text-rose-300/80 hover:border-rose-400">
+                  Eliminar
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function switchTab(tab) {
+        const isCard = tab === 'card';
+        document.getElementById('viewCard').classList.toggle('hidden', !isCard);
+        document.getElementById('viewStudio').classList.toggle('hidden', isCard);
+
+        const btnCard = document.getElementById('tabBtnCard');
+        const btnStudio = document.getElementById('tabBtnStudio');
+        const deskBtnCard = document.getElementById('deskTabBtnCard');
+        const deskBtnStudio = document.getElementById('deskTabBtnStudio');
+
+        if (isCard) {
+          btnCard.className = 'flex flex-col items-center justify-center py-1.5 rounded-2xl bg-burgundy border border-gold/35 text-goldLight transition';
+          btnStudio.className = 'flex flex-col items-center justify-center py-1.5 rounded-2xl text-ivory/65 hover:text-goldLight transition';
+          if (deskBtnCard && deskBtnStudio) {
+            deskBtnCard.className = 'px-4 py-1.5 rounded-xl text-xs font-bold bg-burgundy border border-gold/40 text-goldLight transition flex items-center gap-1.5';
+            deskBtnStudio.className = 'px-4 py-1.5 rounded-xl text-xs font-semibold text-ivory/70 hover:text-goldLight transition flex items-center gap-1.5';
+          }
+        } else {
+          btnStudio.className = 'flex flex-col items-center justify-center py-1.5 rounded-2xl bg-burgundy border border-gold/35 text-goldLight transition';
+          btnCard.className = 'flex flex-col items-center justify-center py-1.5 rounded-2xl text-ivory/65 hover:text-goldLight transition';
+          if (deskBtnCard && deskBtnStudio) {
+            deskBtnStudio.className = 'px-4 py-1.5 rounded-xl text-xs font-bold bg-burgundy border border-gold/40 text-goldLight transition flex items-center gap-1.5';
+            deskBtnCard.className = 'px-4 py-1.5 rounded-xl text-xs font-semibold text-ivory/70 hover:text-goldLight transition flex items-center gap-1.5';
+          }
+          document.getElementById('studioLockCard').classList.toggle('hidden', state.isStudioUnlocked);
+          document.getElementById('studioAdminPanel').classList.toggle('hidden', !state.isStudioUnlocked);
+          if (state.isStudioUnlocked) renderStudioPanel();
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      // Parser robusto de CSV con soporte a comillas y columnas de Ágora
+      function splitCsvLine(line, sep) {
+        const result = [];
+        let current = '';
+        let inQuotes = false;
+        for (let i = 0; i < line.length; i++) {
+          const ch = line[i];
+          if (ch === '"') {
+            inQuotes = !inQuotes;
+          } else if (ch === sep && !inQuotes) {
+            result.push(current.trim());
+            current = '';
+          } else {
+            current += ch;
+          }
+        }
+        result.push(current.trim());
+        return result;
+      }
+
+      function parseAgoraClients(rawText) {
+        const cleanText = String(rawText || '').replace(/^\uFEFF/, '');
+        const lines = cleanText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+        if (lines.length === 0) return { added: 0, updated: 0 };
+
+        const firstLine = lines[0];
+        const sep = firstLine.includes(';') ? ';' : (firstLine.includes('\t') ? '\t' : ',');
+        const headers = splitCsvLine(firstLine, sep).map(h => h.toLowerCase().replace(/[^a-z0-9áéíóúñ_ ]/g, '').trim());
+
+        const hasHeaderRow = headers.some(h =>
+          ['nombre', 'name', 'cliente', 'client', 'apellido', 'lastname', 'full_name', 'telefono', 'phone', 'celular', 'whatsapp', 'visitas', 'visits', 'citas', 'appointments', 'turnos', 'total', 'hist', 'cant'].some(k => h.includes(k))
+        );
+
+        let nameIdx = headers.findIndex(h => ['name', 'nombre', 'cliente', 'client', 'full_name'].includes(h));
+        const firstNameIdx = headers.findIndex(h => ['first_name', 'firstname', 'nombre'].includes(h));
+        const lastNameIdx = headers.findIndex(h => ['last_name', 'lastname', 'apellido'].includes(h));
+        let phoneIdx = headers.findIndex(h => h.includes('phone') || h.includes('tel') || h.includes('cel') || h.includes('whatsapp') || h.includes('movil'));
+        let visitsIdx = headers.findIndex(h =>
+          h.includes('visit') || h.includes('visita') || h.includes('cita') || h.includes('turno') || h.includes('appoint') || h.includes('service') || h.includes('count') || h.includes('total') || h.includes('hist') || h.includes('cant')
+        );
+
+        const startRow = hasHeaderRow ? 1 : 0;
+        let added = 0;
+        let updated = 0;
+
+        for (let i = startRow; i < lines.length; i++) {
+          const cols = splitCsvLine(lines[i], sep);
+          if (cols.every(c => !c)) continue;
+
+          let name = '';
+          if (hasHeaderRow) {
+            if (nameIdx >= 0 && cols[nameIdx]) {
+              name = cols[nameIdx];
+            } else {
+              const fn = firstNameIdx >= 0 ? (cols[firstNameIdx] || '') : '';
+              const ln = lastNameIdx >= 0 ? (cols[lastNameIdx] || '') : '';
+              name = `${fn} ${ln}`.trim();
+            }
+          }
+          if (!name) name = cols[0] || '';
+          if (!name) continue;
+
+          let phoneRaw = '';
+          if (hasHeaderRow && phoneIdx >= 0) {
+            phoneRaw = cols[phoneIdx] || '';
+          } else {
+            phoneRaw = cols.find((c, idx) => idx > 0 && (c.replace(/\D/g, '').length >= 7)) || '';
+          }
+          const phone = phoneRaw.replace(/\D/g, '');
+
+          let visitCount = 0;
+          if (hasHeaderRow && visitsIdx >= 0) {
+            const parsedNum = parseInt((cols[visitsIdx] || '0').replace(/[^\d-]/g, ''), 10);
+            if (!Number.isNaN(parsedNum) && parsedNum > 0) {
+              visitCount = Math.min(24, parsedNum);
+            }
+          } else {
+            for (let cIdx = 1; cIdx < cols.length; cIdx++) {
+              if (cIdx === phoneIdx) continue;
+              const digitsOnly = (cols[cIdx] || '').trim();
+              if (/^\d{1,2}$/.test(digitsOnly)) {
+                const n = parseInt(digitsOnly, 10);
+                if (n >= 0 && n <= 24) {
+                  visitCount = n;
+                  break;
+                }
+              }
+            }
+          }
+
+          const existing = state.clients.find(c => c.name.trim().toLowerCase() === name.trim().toLowerCase());
+          const generatedVisits = [];
+          for (let v = 0; v < visitCount; v++) {
+            generatedVisits.push({ date: 'Ágora', service: 'Visita acumulada' });
+          }
+
+          if (existing) {
+            if (phone && !existing.phone) existing.phone = phone;
+            if (visitCount > 0 && (!Array.isArray(existing.visits) || existing.visits.length !== visitCount)) {
+              existing.visits = generatedVisits;
+              updated++;
+            }
+          } else {
+            const nextNum = 101 + state.clients.length;
+            state.clients.unshift({
+              id: `zmr-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+              code: `ZMR-${nextNum}`,
+              name,
+              phone,
+              visits: generatedVisits
+            });
+            added++;
+          }
+        }
+
+        if (added > 0 || updated > 0) {
+          if (!state.activeClient && state.clients.length > 0) {
+            state.activeClient = state.clients[0];
+          } else if (state.activeClient) {
+            const refreshed = state.clients.find(c => c.id === state.activeClient.id);
+            if (refreshed) state.activeClient = refreshed;
+          }
+          saveDatabase();
+          renderStudioPanel();
+          renderClientCardView();
+        }
+
+        return { added, updated };
+      }
+
+      function bindEvents() {
+        document.getElementById('tabBtnCard').addEventListener('click', () => switchTab('card'));
+        document.getElementById('tabBtnStudio').addEventListener('click', () => switchTab('studio'));
+        document.getElementById('deskTabBtnCard')?.addEventListener('click', () => switchTab('card'));
+        document.getElementById('deskTabBtnStudio')?.addEventListener('click', () => switchTab('studio'));
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+          e.preventDefault();
+          state.deferredInstallPrompt = e;
+        });
+
+        document.getElementById('installAppBtn').addEventListener('click', async () => {
+          if (state.deferredInstallPrompt) {
+            state.deferredInstallPrompt.prompt();
+            await state.deferredInstallPrompt.userChoice;
+            state.deferredInstallPrompt = null;
+          } else {
+            const modal = document.getElementById('installModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+          }
+        });
+
+        document.getElementById('closeInstallModalBtn').addEventListener('click', () => {
+          const modal = document.getElementById('installModal');
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        });
+
+        document.getElementById('reminder15DaysBtn').addEventListener('click', () => {
+          const client = state.activeClient || { name: 'Clienta VIP', code: 'ZMR' };
+          const target = new Date(Date.now() + 15 * 24 * 60 * 60 * 1000);
+          const y = target.getUTCFullYear();
+          const m = String(target.getUTCMonth() + 1).padStart(2, '0');
+          const d = String(target.getUTCDate()).padStart(2, '0');
+          const ics = [
+            'BEGIN:VCALENDAR',
+            'VERSION:2.0',
+            'PRODID:-//ZAMIRA VIP//ES',
+            'BEGIN:VEVENT',
+            `DTSTART:${y}${m}${d}T120000Z`,
+            `DTEND:${y}${m}${d}T130000Z`,
+            `SUMMARY:Turno Quincenal ZAMIRA® VIP (${client.name})`,
+            `DESCRIPTION:Recordatorio de visita quincenal en Zamira® Santo Tomé (Service al 70%). Reservá en: ${AGORA_BOOKING_URL}`,
+            'END:VEVENT',
+            'END:VCALENDAR'
+          ].join('\r\n');
+
+          const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `aviso-15-dias-zamira.ics`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+          showToast('🔔 Recordatorio a 15 días listo para tu calendario');
+        });
+
+        document.getElementById('unlockStudioBtn').addEventListener('click', () => {
+          const val = (document.getElementById('studioPinInput').value || '').trim();
+          if (val === STUDIO_ACCESS_KEY) {
+            state.isStudioUnlocked = true;
+            document.getElementById('studioPinError').classList.add('hidden');
+            document.getElementById('studioLockCard').classList.add('hidden');
+            document.getElementById('studioAdminPanel').classList.remove('hidden');
+            renderStudioPanel();
+            showToast('Bienvenida al Estudio Zamira®');
+          } else {
+            document.getElementById('studioPinError').classList.remove('hidden');
+          }
+        });
+
+        document.getElementById('studioPinInput').addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            document.getElementById('unlockStudioBtn').click();
+          }
+        });
+
+        document.getElementById('lockStudioBtn').addEventListener('click', () => {
+          state.isStudioUnlocked = false;
+          document.getElementById('studioPinInput').value = '';
+          document.getElementById('studioAdminPanel').classList.add('hidden');
+          document.getElementById('studioLockCard').classList.remove('hidden');
+        });
+
+        document.getElementById('registerVisitForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const clientId = document.getElementById('visitClientSelect').value;
+          const service = document.getElementById('visitServiceSelect').value;
+          const date = document.getElementById('visitDateInput').value || new Date().toISOString().slice(0, 10);
+
+          const client = state.clients.find(c => c.id === clientId);
+          if (!client) return;
+
+          if (!Array.isArray(client.visits)) client.visits = [];
+          if (client.visits.length >= 24) {
+            showToast('Esta clienta ya completó las 24 visitas del año');
+            return;
+          }
+
+          client.visits.push({ date, service });
+          state.activeClient = client;
+          saveDatabase();
+          renderStudioPanel();
+          renderClientCardView();
+
+          const hit = MILESTONE_LIST.find(m => m.visit === client.visits.length);
+          showToast(hit
+            ? `★ ¡${client.name} llegó a ${client.visits.length} visitas y desbloqueó: ${hit.reward}!`
+            : `★ Visita sumada a ${client.name} (${client.visits.length}/24)`);
+        });
+
+        document.getElementById('addClientForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = document.getElementById('newClientName').value.trim();
+          const phone = document.getElementById('newClientPhone').value.trim().replace(/\D/g, '');
+          if (!name) return;
+
+          const nextNum = 101 + state.clients.length;
+          const newClient = {
+            id: `zmr-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+            code: `ZMR-${nextNum}`,
+            name,
+            phone,
+            visits: []
+          };
+          state.clients.unshift(newClient);
+          state.activeClient = newClient;
+          saveDatabase();
+          e.target.reset();
+          renderStudioPanel();
+          renderClientCardView();
+          showToast(`Clienta ${name} agregada (${newClient.code})`);
+        });
+
+        document.getElementById('agoraCsvInput').addEventListener('change', async (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          const text = await file.text();
+          if (file.name.toLowerCase().endsWith('.json')) {
+            try {
+              const parsed = JSON.parse(text);
+              const list = Array.isArray(parsed) ? parsed : (parsed.clients || []);
+              let count = 0;
+              list.forEach(item => {
+                if (!item.name) return;
+                state.clients.unshift({
+                  id: item.id || `zmr-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+                  code: item.code || `ZMR-${101 + state.clients.length}`,
+                  name: item.name,
+                  phone: String(item.phone || '').replace(/\D/g, ''),
+                  visits: Array.isArray(item.visits) ? item.visits : []
+                });
+                count++;
+              });
+              saveDatabase();
+              renderStudioPanel();
+              renderClientCardView();
+              showToast(`Se importaron ${count} clientas`);
+            } catch (err) {
+              showToast('No se pudo leer el archivo JSON');
+            }
+          } else {
+            const res = parseAgoraClients(text);
+            showToast(`Listo: ${res.added} nuevas y ${res.updated} actualizadas con sus visitas`);
+          }
+          e.target.value = '';
+        });
+
+        document.getElementById('importPasteBtn').addEventListener('click', () => {
+          const box = document.getElementById('agoraPasteBox');
+          const res = parseAgoraClients(box.value || '');
+          if (res.added > 0 || res.updated > 0) {
+            box.value = '';
+            showToast(`Listo: ${res.added} nuevas y ${res.updated} actualizadas`);
+          } else {
+            showToast('No se detectaron filas nuevas para importar');
+          }
+        });
+
+        document.getElementById('exportBackupBtn').addEventListener('click', () => {
+          const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), clients: state.clients }, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'respaldo-clientas-zamira-vip.json';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+          showToast('Respaldo descargado');
+        });
+
+        document.getElementById('studioClientSearch').addEventListener('input', renderStudioPanel);
+
+        document.getElementById('studioClientsContainer').addEventListener('click', (e) => {
+          const btn = e.target.closest('button[data-action]');
+          if (!btn) return;
+          const action = btn.getAttribute('data-action');
+          const id = btn.getAttribute('data-id');
+          const client = state.clients.find(c => c.id === id);
+          if (!client) return;
+
+          if (!Array.isArray(client.visits)) client.visits = [];
+
+          if (action === 'quickAddVisit') {
+            if (client.visits.length >= 24) {
+              showToast('Ya completó las 24 visitas');
+              return;
+            }
+            const today = new Date().toISOString().slice(0, 10);
+            client.visits.push({ date: today, service: 'Visita VIP' });
+            state.activeClient = client;
+            saveDatabase();
+            renderStudioPanel();
+            renderClientCardView();
+            showToast(`★ +1 visita para ${client.name} (${client.visits.length}/24)`);
+          } else if (action === 'undoVisit') {
+            if (client.visits.length === 0) return;
+            client.visits.pop();
+            saveDatabase();
+            renderStudioPanel();
+            renderClientCardView();
+            showToast(`Se deshizo la última visita de ${client.name}`);
+          } else if (action === 'deleteClient') {
+            state.clients = state.clients.filter(c => c.id !== id);
+            if (state.activeClient?.id === id) {
+              state.activeClient = state.clients[0] || null;
+            }
+            saveDatabase();
+            renderStudioPanel();
+            renderClientCardView();
+            showToast(`Clienta ${client.name} eliminada`);
+          } else if (action === 'preview') {
+            state.activeClient = client;
+            saveDatabase();
+            renderClientCardView();
+            switchTab('card');
+          }
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        const dateInput = document.getElementById('visitDateInput');
+        if (dateInput) dateInput.value = new Date().toISOString().slice(0, 10);
+
+        setupPwaIconAndManifest();
+        loadDatabase();
+        bindEvents();
+        renderClientCardView();
+      });
+    })();
+  </script>
+</body>
+</html>
